@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -15,7 +16,6 @@
 
       gtag("config", "G-GH0VJ8ET25");
     </script>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
       M.E. Thesis | AI-Enabled Adaptive Controller for Lower-Limb Exoskeletons —
@@ -85,13 +85,8 @@
       rel="stylesheet"
     />
 
-    <!-- DevIcons & Favicon -->
+    <!-- Favicon -->
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    />
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="style.css" />
@@ -102,13 +97,13 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Reading Progress Bar -->
-    <div class="progress-bar" id="progressBar"></div>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
     <!-- ==================== STICKY TOP NAVIGATION ==================== -->
     <nav class="top-nav" id="topNav" aria-label="Thesis section navigation">
       <ul class="top-nav-list">
         <li><a href="index.html" class="top-nav-item">Home</a></li>
-        <li><a href="#overview" class="top-nav-item active">Overview</a></li>
+        <li><a href="#overview" class="top-nav-item active" aria-current="location">Overview</a></li>
         <li><a href="#method" class="top-nav-item">Method</a></li>
         <li><a href="#results" class="top-nav-item">Results</a></li>
         <li><a href="#conclusions" class="top-nav-item">Conclusions</a></li>
@@ -117,6 +112,32 @@
     </nav>
 
     <div class="layout-container">
+      <!-- ==================== MOBILE HEADER ==================== -->
+      <header class="mobile-header">
+        <a href="#overview" class="mobile-logo">
+          <span class="logo-avatar"
+            ><img
+              src="images/profile.jpg"
+              alt=""
+              width="30"
+              height="30"
+          /></span>
+          <span class="logo-name">Ranjeet Kumbhar</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
       <!-- ==================== FIXED LEFT SIDEBAR ==================== -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-inner">
@@ -276,33 +297,8 @@
 
       <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-      <!-- ==================== MOBILE HEADER ==================== -->
-      <header class="mobile-header">
-        <a href="#overview" class="mobile-logo">
-          <span class="logo-avatar"
-            ><img
-              src="images/profile.jpg"
-              alt="Ranjeet Kumbhar"
-              width="30"
-              height="30"
-          /></span>
-          <span class="logo-name">Ranjeet Kumbhar</span>
-        </a>
-        <button
-          class="mobile-menu-toggle"
-          id="menuToggle"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-          aria-controls="sidebar"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </header>
-
       <!-- ==================== MAIN CONTENT AREA ==================== -->
-      <main class="main-content thesis-layout" id="main">
+      <main class="main-content thesis-layout" id="main" tabindex="-1">
         <a class="home-link" href="index.html">&larr; Back to homepage</a>
 
         <div class="thesis-columns">
@@ -397,40 +393,53 @@
               <div class="content-card">
                 <div class="media-grid">
                   <figure class="thesis-figure media-main">
-                    <picture>
-                      <source srcset="images/exo.webp" type="image/webp" />
-                      <img
-                        src="images/exo.png"
-                        alt="Lower-limb exoskeleton system illustration"
-                        loading="lazy"
-                        decoding="async"
-                        width="1000"
-                        height="558"
-                      />
-                    </picture>
+                    <img
+                      src="images/exo.webp"
+                      alt="Lower-limb exoskeleton system illustration"
+                      loading="lazy"
+                      decoding="async"
+                      width="1000"
+                      height="558"
+                    />
                     <figcaption>
                       The bilateral 8-DOF lower-limb exoskeleton: hip rotation,
                       hip flexion, knee, and ankle joints per leg.
                     </figcaption>
                   </figure>
-                  <figure class="thesis-figure media-gif">
-                    <img
-                      src="images/Exo_STS.gif"
-                      alt="MATLAB simulation animation of the exoskeleton performing sit-to-stand"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <figure class="thesis-figure simulation">
+                    <picture>
+                      <source
+                        media="(prefers-reduced-motion: no-preference)"
+                        srcset="images/exo-sts.webp"
+                      />
+                      <img
+                        src="images/exo-sts-poster.webp"
+                        alt="Exoskeleton simulation for the sit-to-stand transition"
+                        width="426"
+                        height="240"
+                        decoding="async"
+                        fetchpriority="low"
+                      />
+                    </picture>
                     <figcaption>
                       Sit-to-stand animation (MATLAB/Simscape).
                     </figcaption>
                   </figure>
-                  <figure class="thesis-figure media-gif">
-                    <img
-                      src="images/exo_walk.gif"
-                      alt="MATLAB simulation animation of the exoskeleton walking gait"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                  <figure class="thesis-figure simulation">
+                    <picture>
+                      <source
+                        media="(prefers-reduced-motion: no-preference)"
+                        srcset="images/exo-walk.webp"
+                      />
+                      <img
+                        src="images/exo-walk-poster.webp"
+                        alt="Exoskeleton simulation for walking gait"
+                        width="800"
+                        height="450"
+                        decoding="async"
+                        fetchpriority="low"
+                      />
+                    </picture>
                     <figcaption>
                       Walking gait animation (MATLAB/Simscape).
                     </figcaption>

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
     <!-- Google tag (gtag.js) -->
     <script
       async
@@ -15,7 +16,6 @@
 
       gtag("config", "G-GH0VJ8ET25");
     </script>
-    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ranjeet Kumbhar | AI/ML, Deep Learning & Robotics</title>
     <meta
@@ -103,12 +103,12 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <!-- Reading Progress Bar -->
-    <div class="progress-bar" id="progressBar"></div>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 
     <!-- ==================== STICKY TOP NAVIGATION ==================== -->
     <nav class="top-nav" id="topNav" aria-label="Section navigation">
       <ul class="top-nav-list">
-        <li><a href="#about" class="top-nav-item active">About</a></li>
+        <li><a href="#about" class="top-nav-item active" aria-current="location">About</a></li>
         <li><a href="#thesis" class="top-nav-item">Thesis</a></li>
         <li><a href="#education" class="top-nav-item">Education</a></li>
         <li><a href="#research" class="top-nav-item">Research</a></li>
@@ -120,6 +120,32 @@
     </nav>
 
     <div class="layout-container">
+      <!-- ==================== MOBILE HEADER ==================== -->
+      <header class="mobile-header">
+        <a href="#about" class="mobile-logo">
+          <span class="logo-avatar"
+            ><img
+              src="images/profile.jpg"
+              alt=""
+              width="30"
+              height="30"
+          /></span>
+          <span class="logo-name">Ranjeet Kumbhar</span>
+        </a>
+        <button
+          type="button"
+          class="mobile-menu-toggle"
+          id="menuToggle"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+
       <!-- ==================== FIXED LEFT SIDEBAR ==================== -->
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-inner">
@@ -281,33 +307,8 @@
 
       <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-      <!-- ==================== MOBILE HEADER ==================== -->
-      <header class="mobile-header">
-        <a href="#about" class="mobile-logo">
-          <span class="logo-avatar"
-            ><img
-              src="images/profile.jpg"
-              alt="Ranjeet Kumbhar"
-              width="30"
-              height="30"
-          /></span>
-          <span class="logo-name">Ranjeet Kumbhar</span>
-        </a>
-        <button
-          class="mobile-menu-toggle"
-          id="menuToggle"
-          aria-label="Toggle menu"
-          aria-expanded="false"
-          aria-controls="sidebar"
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </header>
-
       <!-- ==================== MAIN CONTENT AREA ==================== -->
-      <main class="main-content home-layout" id="main">
+      <main class="main-content home-layout" id="main" tabindex="-1">
         <!-- Two-column homepage: sections + sticky highlights rail -->
         <div class="thesis-columns">
         <div class="home-main">
@@ -703,17 +704,14 @@
             <!-- Project 1: Exoskeleton -->
             <div class="project-card">
               <div class="project-media">
-                <picture>
-                  <source srcset="images/exo.webp" type="image/webp" />
-                  <img
-                    src="images/exo.png"
-                    alt="Lower-Limb Exoskeleton Controller"
-                    loading="lazy"
-                    decoding="async"
-                    width="1000"
-                    height="558"
-                  />
-                </picture>
+                <img
+                  src="images/exo.webp"
+                  alt="Lower-Limb Exoskeleton Controller"
+                  loading="lazy"
+                  decoding="async"
+                  width="1000"
+                  height="558"
+                />
               </div>
               <div class="project-details">
                 <div class="project-header">
@@ -736,7 +734,7 @@
                   <span class="tag">Deep Learning</span>
                 </div>
                 <div class="project-links">
-                  <a href="#thesis" class="btn btn-sm btn-outline">
+                  <a href="thesis.html" class="btn btn-sm btn-outline">
                     View Thesis
                   </a>
                   <a
@@ -754,20 +752,14 @@
             <!-- Project 2: CataractAI -->
             <div class="project-card">
               <div class="project-media">
-                <picture>
-                  <source
-                    srcset="images/cataract-project-logo.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="images/cataract-project-logo.png"
-                    alt="CataractAI Detection System"
-                    loading="lazy"
-                    decoding="async"
-                    width="900"
-                    height="335"
-                  />
-                </picture>
+                <img
+                  src="images/cataract-project-logo.webp"
+                  alt="CataractAI Detection System"
+                  loading="lazy"
+                  decoding="async"
+                  width="900"
+                  height="335"
+                />
               </div>
               <div class="project-details">
                 <div class="project-header">
@@ -814,20 +806,14 @@
             <!-- Project 3: CarPoint -->
             <div class="project-card">
               <div class="project-media">
-                <picture>
-                  <source
-                    srcset="images/carpoint-project-webpage.webp"
-                    type="image/webp"
-                  />
-                  <img
-                    src="images/carpoint-project-webpage.png"
-                    alt="CarPoint Recommendation Engine"
-                    loading="lazy"
-                    decoding="async"
-                    width="900"
-                    height="506"
-                  />
-                </picture>
+                <img
+                  src="images/carpoint-project-webpage.webp"
+                  alt="CarPoint Recommendation Engine"
+                  loading="lazy"
+                  decoding="async"
+                  width="900"
+                  height="506"
+                />
               </div>
               <div class="project-details">
                 <div class="project-header">
@@ -991,7 +977,7 @@
               <h3 class="category-title">Robotics, Control & Simulation</h3>
               <div class="skill-pills">
                 <span class="skill-pill"
-                  ><i class="devicon-matlab-plain colored"></i> MATLAB</span
+                  ><i aria-hidden="true" class="devicon-matlab-plain colored"></i> MATLAB</span
                 >
                 <span class="skill-pill">Simulink Multibody</span>
                 <span class="skill-pill">OpenSim</span>
@@ -1006,27 +992,27 @@
               </h3>
               <div class="skill-pills">
                 <span class="skill-pill"
-                  ><i class="devicon-tensorflow-original colored"></i>
+                  ><i aria-hidden="true" class="devicon-tensorflow-original colored"></i>
                   TensorFlow</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-pytorch-plain colored"></i> PyTorch</span
+                  ><i aria-hidden="true" class="devicon-pytorch-plain colored"></i> PyTorch</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-scikitlearn-plain colored"></i>
+                  ><i aria-hidden="true" class="devicon-scikitlearn-plain colored"></i>
                   Scikit-Learn</span
                 >
                 <span class="skill-pill">Computer Vision</span>
                 <span class="skill-pill">NLP</span>
                 <span class="skill-pill">Statistical Analysis</span>
                 <span class="skill-pill"
-                  ><i class="devicon-numpy-plain colored"></i> NumPy</span
+                  ><i aria-hidden="true" class="devicon-numpy-plain colored"></i> NumPy</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-pandas-plain colored"></i> Pandas</span
+                  ><i aria-hidden="true" class="devicon-pandas-plain colored"></i> Pandas</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-opencv-plain colored"></i> OpenCV</span
+                  ><i aria-hidden="true" class="devicon-opencv-plain colored"></i> OpenCV</span
                 >
               </div>
             </div>
@@ -1035,21 +1021,20 @@
               <h3 class="category-title">Programming Languages & Cloud</h3>
               <div class="skill-pills">
                 <span class="skill-pill"
-                  ><i class="devicon-python-plain colored"></i> Python</span
+                  ><i aria-hidden="true" class="devicon-python-plain colored"></i> Python</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-cplusplus-plain colored"></i> C / C++</span
+                  ><i aria-hidden="true" class="devicon-cplusplus-plain colored"></i> C / C++</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-azuresqldatabase-plain colored"></i>
+                  ><i aria-hidden="true" class="devicon-azuresqldatabase-plain colored"></i>
                   SQL</span
                 >
                 <span class="skill-pill"
-                  ><i class="devicon-html5-plain colored"></i> HTML / CSS</span
+                  ><i aria-hidden="true" class="devicon-html5-plain colored"></i> HTML / CSS</span
                 >
                 <span class="skill-pill"
-                  ><i
-                    class="devicon-amazonwebservices-plain-wordmark colored"
+                  ><i aria-hidden="true" class="devicon-amazonwebservices-plain-wordmark colored"
                   ></i>
                   AWS Cloud</span
                 >
@@ -1092,7 +1077,7 @@
                   </svg>
                 </span>
                 <div>
-                  <h5>Email</h5>
+                  <span class="method-label">Email</span>
                   <p>kumbhar.ranjeet01@gmail.com</p>
                 </div>
               </a>
@@ -1115,7 +1100,7 @@
                   </svg>
                 </span>
                 <div>
-                  <h5>LinkedIn</h5>
+                  <span class="method-label">LinkedIn</span>
                   <p>in/ranjeet-kumbhar</p>
                 </div>
               </a>
@@ -1138,7 +1123,7 @@
                   </svg>
                 </span>
                 <div>
-                  <h5>Google Scholar</h5>
+                  <span class="method-label">Google Scholar</span>
                   <p>Ranjeet Kumbhar</p>
                 </div>
               </a>
@@ -1161,7 +1146,7 @@
                   </svg>
                 </span>
                 <div>
-                  <h5>GitHub</h5>
+                  <span class="method-label">GitHub</span>
                   <p>@RanjeetKumbhar01</p>
                 </div>
               </a>
@@ -1184,7 +1169,7 @@
                   </svg>
                 </span>
                 <div>
-                  <h5>X</h5>
+                  <span class="method-label">X</span>
                   <p>@Ranjeet_Potter</p>
                 </div>
               </a>

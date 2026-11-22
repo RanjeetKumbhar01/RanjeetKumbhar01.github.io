@@ -63,7 +63,6 @@ html {
 
 body {
     min-height: 100vh;
-    overflow-x: hidden;
     background-color: var(--bg-primary);
 }
 
@@ -164,7 +163,7 @@ button {
     font-size: 0.82rem;
     font-weight: 500;
     color: var(--text-secondary);
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
     text-decoration: none;
     white-space: nowrap;
     position: relative;
@@ -198,9 +197,10 @@ button {
     left: 0;
     height: 3px;
     background: var(--text-primary);
-    width: 0%;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
     z-index: 1000;
-    transition: width 0.1s linear;
 }
 
 /* ===== LAYOUT CONTAINER ===== */
@@ -374,7 +374,7 @@ button {
     border-radius: var(--radius-md);
     font-size: 0.82rem;
     font-weight: 600;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .btn-primary {
@@ -438,7 +438,7 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .social-btn:hover {
@@ -465,7 +465,7 @@ button {
     color: var(--text-secondary);
     font-size: 0.8rem;
     font-weight: 500;
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
     text-decoration: none;
 }
 
@@ -503,7 +503,7 @@ button {
     font-size: 0.84rem;
     font-weight: 500;
     color: var(--text-secondary);
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
 .nav-item:hover {
@@ -533,7 +533,7 @@ button {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .theme-switch-card:hover {
@@ -586,6 +586,8 @@ button {
     width: 30px;
     height: 30px;
     border-radius: var(--radius-sm);
+    object-fit: cover;
+    object-position: top;
 }
 
 .mobile-menu-toggle {
@@ -616,6 +618,10 @@ button {
     max-width: 900px;
 }
 
+#main {
+    scroll-margin-top: 60px;
+}
+
 .content-section {
     margin-bottom: 44px;
     scroll-margin-top: 76px;
@@ -634,12 +640,12 @@ button {
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--text-primary);
-    white-space: nowrap;
+    min-width: 0;
 }
 
 .section-line {
     height: 1px;
-    width: 100%;
+    flex: 1 0 1rem;
     background: var(--text-primary);
 }
 
@@ -650,7 +656,7 @@ button {
     border-radius: var(--radius-lg);
     padding: 18px 20px;
     box-shadow: var(--shadow-card);
-    transition: all var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .content-card:hover, .research-item:hover, .project-card:hover, .skill-category:hover, .contact-card:hover {
@@ -735,7 +741,7 @@ button {
 /* ===== EDUCATION SECTION ===== */
 .education-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 14px;
 }
 
@@ -748,7 +754,7 @@ button {
     border-radius: var(--radius-lg);
     padding: 18px;
     box-shadow: var(--shadow-card);
-    transition: all var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
     text-decoration: none;
     color: inherit;
 }
@@ -832,7 +838,7 @@ a.edu-institution:hover {
     color: var(--text-secondary);
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
-    transition: all var(--transition-fast);
+    transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .filter-btn:hover {
@@ -950,18 +956,14 @@ a.edu-institution:hover {
 
 .project-card {
     display: grid;
-    grid-template-columns: 200px 1fr;
+    grid-template-columns: 200px minmax(0, 1fr);
     gap: 18px;
     padding: 16px;
 }
 
 @media (max-width: 768px) {
     .project-card {
-        grid-template-columns: 1fr;
-    }
-
-    .contact-methods {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .timeline-header {
@@ -979,7 +981,6 @@ a.edu-institution:hover {
     border: 1px solid var(--border-color);
 }
 
-.project-media picture,
 .project-media img {
     width: 100%;
     height: 100%;
@@ -1067,7 +1068,7 @@ a.edu-institution:hover {
     border-radius: var(--radius-lg);
     padding: 16px;
     box-shadow: var(--shadow-card);
-    transition: all var(--transition-fast);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .timeline-content:hover {
@@ -1126,7 +1127,7 @@ a.edu-institution:hover {
 /* ===== TECH STACK GRID ===== */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 12px;
 }
 
@@ -1159,7 +1160,7 @@ a.edu-institution:hover {
     font-size: 0.78rem;
     font-weight: 500;
     color: var(--text-primary);
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .skill-pill:hover {
@@ -1188,8 +1189,14 @@ a.edu-institution:hover {
 
 .contact-methods {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .contact-methods {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 .contact-method-item {
@@ -1197,11 +1204,12 @@ a.edu-institution:hover {
     align-items: center;
     gap: 10px;
     padding: 10px 12px;
+    overflow-wrap: anywhere;
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     color: inherit;
-    transition: all var(--transition-fast);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
 .contact-method-item:hover {
@@ -1221,7 +1229,8 @@ a.edu-institution:hover {
     display: block;
 }
 
-.contact-method-item h5 {
+.method-label {
+    display: block;
     font-family: var(--font-heading);
     font-size: 0.8rem;
     font-weight: 700;
@@ -1264,7 +1273,7 @@ a.edu-institution:hover {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     transform: translateY(100px);
     opacity: 0;
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.3s ease;
     z-index: 2000;
 }
 
@@ -1290,7 +1299,7 @@ a.edu-institution:hover {
     opacity: 0;
     visibility: hidden;
     transform: translateY(8px);
-    transition: all var(--transition-normal);
+    transition: opacity var(--transition-normal), transform var(--transition-normal), visibility var(--transition-normal), background-color var(--transition-normal);
     z-index: 500;
 }
 
@@ -1313,32 +1322,45 @@ a.edu-institution:hover {
 }
 
 @media (max-width: 991px) {
+    .layout-container {
+        display: block;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
     .sidebar-overlay.active {
         display: block;
         position: fixed;
         inset: 0;
         background: rgba(17, 24, 39, 0.45);
-        z-index: 90;
+        z-index: 600;
     }
-}
 
-@media (max-width: 991px) {
     .top-nav {
         display: none;
     }
 
     .sidebar {
         transform: translateX(-100%);
-        transition: transform 0.3s ease;
+        visibility: hidden;
+        transition: transform 0.3s ease, visibility 0.3s;
+        overscroll-behavior: contain;
+        height: 100dvh;
+        max-width: calc(100% - 52px);
+        z-index: 700;
         box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
     }
     
     .sidebar.active {
         transform: translateX(0);
+        visibility: visible;
     }
     
     .mobile-header {
         display: flex;
+        z-index: 650;
     }
     
     .main-content {
@@ -1621,7 +1643,7 @@ details.deep-dive .result-table-wrap {
 
 @media (max-width: 1150px) {
     .thesis-columns {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .thesis-rail {
@@ -1716,16 +1738,16 @@ details.deep-dive .result-table-wrap {
 
 .chart-bar {
     fill: var(--text-primary);
-    cursor: pointer;
 }
 
-.chart-bar:hover,
-.chart-bar:focus {
+.chart-bar[tabindex]:hover,
+.chart-bar:focus-visible {
     opacity: 0.82;
 }
 
-.chart-bar:focus {
-    outline: none;
+.chart-bar:focus-visible {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 2px;
 }
 
 .chart-bar.best {
@@ -1876,6 +1898,14 @@ details.deep-dive .result-table-wrap {
     color: var(--text-muted);
     border-top: 1px solid var(--border-color);
 }
+.simulation img {
+    width: 100%;
+}
+
+.research-item[hidden] {
+    display: none;
+}
+
 .media-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
